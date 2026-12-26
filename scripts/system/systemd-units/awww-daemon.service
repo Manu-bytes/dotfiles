@@ -1,0 +1,15 @@
+[Unit]
+Description=Wallpaper daemon (awww, wayland)
+After=graphical-session.target
+PartOf=hyprland-session.target
+
+[Service]
+Type=simple
+Environment=PIPEWIRE_DISABLE_TRY=1
+ExecStart=/usr/bin/awww-daemon --format argb
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=hyprland-session.target
+WantedBy=sway-session.target

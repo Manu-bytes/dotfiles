@@ -1,0 +1,20 @@
+[Unit]
+Description=Carla host reading from virtual_source_51
+Requires=pipewire.socket
+After=pipewire-virtual-sink.service pipewire.service wireplumber.service
+Wants=pipewire-virtual-sink.service
+
+[Service]
+Type=simple
+Environment=PIPEWIRE_NODE=virtual_source_51
+Environment=QT_QPA_PLATFORM=offscreen
+# Wait until PipeWire exposes the physical hardware input ports
+ExecStartPre=/usr/bin/bash -c 'while ! pw-link -i | grep -q "playback_FL"; do sleep 0.2; done'
+ExecStart=%h/.local/lib/carla-virtual-5.1-sink
+ExecStartPost=/usr/bin/systemd-run --user --on-active=13 %h/.local/lib/carla-virtual-5.1-sink --patch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=hyprland-session.target
+WantedBy=sway-session.target

@@ -1,0 +1,27 @@
+// Spanish characters and punctuation added as third- and fourth-level
+// symbols to the US keyboard layout.
+//
+// The Spanish ñ/Ñ is placed over the n key, while á/Á, é/É, í/Í,
+// ó/Ó and ú/Ú are placed over their corresponding vowel keys.
+// The inverted exclamation and question marks are placed over ! and ?,
+// respectively, following the conventional Spanish keyboard layout.
+//
+// The additional symbols are accessed with AltGr (Right Alt).
+// Author: Manu-bytes <manu.bytess@gmail.com>, 2023 
+partial alphanumeric_keys modifier_keys
+xkb_symbols "usx" {
+    include "us(basic)"
+    name[Group1] = "English (US, Spanish accents)";
+
+    key <AB06> { [ n, N, ntilde, Ntilde ] };
+    key <AC01> { [ a, A, aacute, Aacute ] };
+    key <AD03> { [ e, E, eacute, Eacute ] };
+    key <AD08> { [ i, I, iacute, Iacute ] };
+    key <AD09> { [ o, O, oacute, Oacute ] };
+    key <AD07> { [ u, U, uacute, Uacute ] };
+
+    key <AE01> { [ 1, exclam, exclamdown, exclamdown ] };
+    key <AB10> { [ slash, question, questiondown, questiondown ] };
+
+    include "level3(ralt_switch)"
+};

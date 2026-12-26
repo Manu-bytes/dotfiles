@@ -1,0 +1,4 @@
+[submodule "scripts/user/Weather"]
+	path = scripts/user/Weather
+	url = https://github.com/Manu-bytes/Weather.git
+	branch = main

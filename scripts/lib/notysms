@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Incoming SMS notification
+# Forwards a received SMS to the desktop notification system (fyi + SwayNC)
+# using the standard notif scheme shared by the core_hypr scripts.
+# The payload comes from the environment exported by gammu-smsd's
+# RunOnReceive hook: SMS_1_NUMBER (sender), SMS_1_TEXT (body of the first
+# physical message) and DECODED_n_TEXT with DECODED_PARTS for multipart SMS.
+# Deployed to ~/.local/lib/ (off PATH) alongside the other helpers.
+#
+# Usage: notysms
+# Env:   SMS_1_NUMBER, SMS_1_TEXT, DECODED_PARTS, DECODED_n_TEXT
+
+set -euo pipefail
+
+# --- Configuration ---
+NOTIF_APP="SMS"
+NOTIF_ICON="${NOTIF_ICON:-${HOME}/.config/swaync/images/Android-SMS-big.svg}"
+
+# --- Notification helper: notif <urgency> <title> <message> [timeout_ms] ---
+notif() {
+  local urgency="${1:-low}" title="${2:-Notification}" msg="${3:-}" timeout="${4:-}"
+  local args=(-a "$NOTIF_APP" -u "$urgency" -i "$NOTIF_ICON")
+  if [[ -n "$timeout" ]]; then args+=(-t "$timeout"); fi
+  fyi "${args[@]}" "$title" "$msg"
+}
+
+# --- fyi reaches SwayNC over the session bus: report instead of dying mute ---
+if ! command -v fyi >/dev/null 2>&1; then
+  printf 'notysms: fyi not found on PATH; SMS from %s was not notified\n' \
+    "${SMS_1_NUMBER:-unknown}" >&2
+  exit 1
+fi
+
+# --- Payload from the SMS bridge (fallbacks keep a malformed call visible) ---
+number="${SMS_1_NUMBER:-desconocido}"
+
+# gammu-smsd splits a multipart SMS into physical messages and additionally
+# decodes the long text: DECODED_n_TEXT carries the reassembled body, while
+# SMS_n_TEXT holds one part each. Reading SMS_1_TEXT alone truncates every
+# long SMS, so the decoded parts win whenever they exist.
+text=""
+parts="${DECODED_PARTS:-0}"
+if [[ "$parts" =~ ^[0-9]+$ ]] && (( parts > 0 )); then
+  for ((i = 1; i <= parts; i++)); do
+    part_variable="DECODED_${i}_TEXT"
+    text+="${!part_variable-}"
+  done
+fi
+if [[ -z "$text" ]]; then
+  text="${SMS_1_TEXT:-}"
+fi
+
+# 8-bit/binary messages carry no text at all: say so instead of inventing one.
+# A call with neither number nor text never came from the daemon, so it keeps
+# the generic fallback and stays visible as a malformed invocation.
+if [[ -z "$text" ]]; then
+  if [[ -z "${SMS_1_NUMBER:-}" ]]; then
+    text="Mensaje recibido"
+  else
+    text="(sin texto: mensaje binario)"
+  fi
+fi
+
+# --- Notify (normal urgency: swaync's default timeout applies) ---
+notif normal "SMS de ${number}" "${text}"

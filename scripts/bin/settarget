@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Write "<ip> <name>" to ~/.config/security-reports/target for the target_victim
+# pentest helpers (migrated from zsh/.zshrc).
+set -euo pipefail
+
+if [[ $# -ne 2 ]]; then
+  echo "Usage: settarget <ip_address> <machine_name>" >&2
+  exit 1
+fi
+
+ip_address=$1
+machine_name=$2
+
+mkdir -p "$HOME/.config/security-reports"
+echo "$ip_address $machine_name" > "$HOME/.config/security-reports/target"

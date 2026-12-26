@@ -1,0 +1,5 @@
+[General]
+theme=catppuccin-macchiato-teal
+
+[Applications]
+catppuccin-macchiato-teal=pkexec

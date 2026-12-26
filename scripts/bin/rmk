@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Hard-erase a file: DoD scrub pass followed by shred (migrated from
+# zsh/.zshrc).
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+  echo "Usage: rmk <file>" >&2
+  exit 1
+fi
+
+scrub -p dod "$1"
+shred -zun 10 -v "$1"

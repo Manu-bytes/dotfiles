@@ -1,0 +1,67 @@
+// ### El3tr0 - Top ### //
+{
+  "include": [
+    "$HOME/.config/waybar/Modules",
+    "$HOME/.config/waybar/ModulesWorkspaces",
+    "$HOME/.config/waybar/ModulesCustom",
+    "$HOME/.config/waybar/ModulesGroups",
+  ],
+  "layer": "top",
+  //"mode": "dock",
+  "exclusive": true,
+  "passthrough": false,
+  "position": "top",
+  "spacing": 2,
+  "fixed-center": true,
+  "ipc": false,
+  "margin-top": 3,
+  "margin-bottom": 3,
+  "margin-left": 3,
+  "margin-right": 3,
+
+  "modules-left": [
+    "hyprland/workspaces#pacman",
+    "custom/separator#dot-line",
+    "cpu",
+    "custom/separator#dot-line",
+    "custom/amdgpu",
+    "custom/separator#dot-line",
+    "memory",
+    "custom/separator#dot-line",
+    "custom/cava_mviz",
+  ],
+
+  "modules-center": [
+    "custom/logo",
+    "custom/separator#dot-line",
+    "idle_inhibitor",
+    "custom/separator#dot-line",
+    "clock",
+    "custom/separator#dot-line",
+    "custom/weather",
+    "custom/separator#dot-line",
+    "custom/lock",
+    "custom/separator#dot-line",
+    "custom/hint",
+    "custom/separator#dot-line",
+    "custom/getip"
+  ],
+
+  "modules-right": [
+    "network#speed",
+    "custom/separator#dot-line",
+    "tray",
+    "custom/separator#dot-line",
+    "custom/swaync",
+    "custom/separator#dot-line",
+    "bluetooth",
+    "custom/separator#dot-line",
+    "custom/physical_volume",
+    "custom/separator#dot-line",
+    "hyprland/language",
+    "custom/separator#dot-line",
+    "keyboard-state",
+    "custom/separator#dot-line",
+    "custom/power"
+  ],
+}

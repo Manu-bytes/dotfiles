@@ -1,0 +1,14 @@
+# Bitácoras locales (no se versionan)
+*.log
+*.bak
+*.swp
+*~
+
+# Backups temporales creados por grub-finalize.sh
+backup/
+
+# Output de scripts de auditoría
+audit/
+
+# Generated boot config (host UUIDs/PARTUUIDs): regenerate with grub-finalize.sh
+grub.cfg

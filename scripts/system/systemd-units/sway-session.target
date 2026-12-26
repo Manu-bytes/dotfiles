@@ -1,0 +1,9 @@
+[Unit]
+Description=Sway user session target
+Documentation=https://github.com/swaywm/sway
+Requires=graphical-session.target
+After=graphical-session.target
+AllowIsolate=yes
+
+[Install]
+WantedBy=default.target

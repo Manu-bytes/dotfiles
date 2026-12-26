@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Create the standard target_victim working directories
+# (migrated from zsh/.zshrc).
+set -euo pipefail
+
+mkdir -p nmap content exploits

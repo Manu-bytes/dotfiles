@@ -1,0 +1,1 @@
+EXECUTE "load $HOME/.config/sc-im/themes/dracula.sc"

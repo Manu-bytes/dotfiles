@@ -1,0 +1,5 @@
+[Sound Theme]
+Name=electrodesktop
+Comment=notifications
+Inherits=freedesktop
+Directories=stereo

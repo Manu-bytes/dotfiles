@@ -1,0 +1,18 @@
+[Unit]
+Description=Swayidle idle manager (systemd)
+After=graphical-session.target
+PartOf=sway-session.target
+
+[Service]
+Type=simple
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
+# -w waits for each event command so before-sleep (lock) completes before
+# suspend; the 300 s screensaver invocation backgrounds itself inside the
+# config ('&') so the event loop is never blocked. -C reads
+# ~/.config/sway/swayidle.conf.
+ExecStart=/usr/bin/swayidle -w -C %h/.config/sway/swayidle.conf
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=sway-session.target

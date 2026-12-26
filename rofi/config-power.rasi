@@ -1,0 +1,134 @@
+/* Main Config - Power menu (rofi) */
+/* Visual structure adapted from adi1090x style-5 (icon row + System badge /
+   prompt header + footer message); colours come from the dynamic theme
+   (master-config.rasi -> wallust). */
+
+@import "~/.config/rofi/master-config.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+/* ---- Main Window ---- */
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    width: 1000px;
+    x-offset: 0px;
+    y-offset: 0px;
+
+    padding: 0px;
+    border: 0px solid;
+    border-radius: 20px;
+    border-color: @selected;
+    cursor: "default";
+    background-color: @surface-75;
+}
+
+/* ---- Main Box ---- */
+mainbox {
+    enabled: true;
+    spacing: 0px;
+    margin: 0px;
+    padding: 0px;
+    border: 0px solid;
+    border-radius: 0px;
+    border-color: @selected;
+    background-color: transparent;
+    children: [ "inputbar", "listview", "message" ];
+}
+
+/* ---- Inputbar (System badge + prompt) ----
+   Inherits the master-config inputbar look: the current wallpaper as the
+   background image, the same border-radius (25px), padding (10px 10px 50px
+   10px) and margin (10px) used by every other menu. The badge and prompt sit
+   on top of that image. */
+inputbar {
+    enabled: true;
+    spacing: 20px;
+    children: [ "textbox-prompt-colon", "prompt" ];
+}
+
+textbox-prompt-colon {
+    enabled: true;
+    expand: false;
+    str: " System";
+    padding: 15px;
+    border: 0px 0px 0px 10px;
+    border-radius: 100% 100% 0px 100%;
+    border-color: @selected;
+    background-color: @urgent;
+    text-color: @foreground;
+}
+
+prompt {
+    enabled: true;
+    padding: 15px;
+    border: 0px;
+    border-radius: 0px 100% 100% 100%;
+    border-color: @selected;
+    background-color: @active;
+    text-color: @foreground;
+}
+
+/* ---- Listview (icon row) ---- */
+listview {
+    enabled: true;
+    columns: 5;
+    lines: 1;
+    cycle: true;
+    dynamic: true;
+    scrollbar: false;
+    layout: vertical;
+    reverse: false;
+    fixed-height: true;
+    fixed-columns: true;
+
+    spacing: 30px;
+    margin: 30px;
+    background-color: transparent;
+    cursor: "default";
+}
+
+/* ---- Elements ---- */
+element {
+    enabled: true;
+    padding: 35px 10px;
+    border-radius: 55px;
+    background-color: @background-alt;
+    text-color: @foreground;
+    cursor: pointer;
+}
+
+element-text {
+    font: "JetBrainsMono Nerd Font SemiBold 32";
+    background-color: transparent;
+    text-color: inherit;
+    cursor: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+}
+
+element selected.normal {
+    background-color: var(selected);
+    text-color: var(background);
+}
+
+/* ---- Message (footer) ---- */
+message {
+    enabled: true;
+    margin: 0px;
+    padding: 15px;
+    border-radius: 0px;
+    background-color: @background-alt;
+    text-color: @foreground;
+}
+
+textbox {
+    background-color: inherit;
+    text-color: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+}

@@ -1,0 +1,45 @@
+# wallust 3.x — Dynamic theming for Hyprland (decorate) and rofi
+# Template sources are resolved from ~/.config/wallust/templates/
+# (this file lives in dotfiles/wallust/, symlinked to ~/.config/wallust)
+
+[templates]
+# Hyprland: border gradient (decorate) as a Lua module consumed by UserConfig/general.lua
+hyprland = { template = "colors-hyprland.lua.template", target = "~/.config/hypr/colors.lua" }
+
+# rofi: colour variables imported by master-config.rasi
+rofi = { template = "colors-rofi.rasi.template", target = "~/.config/rofi/wallust/colors-rofi.rasi" }
+
+# swaync: colour palette imported by swaync/style.css
+swaync = { template = "colors-swaync.css.template", target = "~/.config/swaync/wallust/colors-swaync.css" }
+
+# waybar: colour palette imported by the 16 wallust-aware stylesheets (README step 5)
+waybar = { template = "colors-waybar.css.template", target = "~/.config/waybar/wallust/colors-waybar.css" }
+
+# fzf: colour palette for the keybind popup (sourced by KeyBindsFzf.sh)
+fzf = { template = "colors-fzf.sh.template", target = "~/.config/wallust/colors-fzf.sh" }
+
+# hyprlock: colour variables consumed by hypr/hyprlock.conf (source = ...)
+hyprlock = { template = "colors-hyprlock.conf.template", target = "~/.config/hypr/wallust/colors-hyprlock.conf" }
+
+# kitty: colour palette consumed by kitty/kitty.conf (Theme section include)
+kitty = { template = "colors-kitty.conf.template", target = "~/.config/kitty/wallust/kitty-colors.conf" }
+
+# cava: colour theme consumed by cava/config (theme = 'wallust')
+cava = { template = "colors-cava.theme.template", target = "~/.config/cava/themes/wallust" }
+
+# sway: client.focused … colours consumed by sway/config (include wallust/*.conf)
+sway = { template = "colors-sway.conf.template", target = "~/.config/sway/wallust/colors-sway.conf" }
+
+[hooks]
+# Hyprland reads ~/.config/hypr/colors.lua only at config load time
+# (UserConfig/general.lua via require("colors")), so reload after every run.
+# || true keeps wallust quiet when the run happens outside a Hyprland session
+# (WM_SETUP=sway hosts have no hyprctl connection).
+hyprland = "hyprctl reload || true"
+# sway re-parses the whole config; the wallust/*.conf glob include re-reads the
+# generated client colours. || true: quiet when wallust runs under Hyprland.
+sway = "swaymsg reload || true"
+# SwayNC is a D-Bus activated daemon; reload it in place instead of restarting
+# (a restart would drop the notification history). || true keeps the hook quiet
+# when the daemon has not been activated yet.
+swaync = "swaync-client -R -rs || true"

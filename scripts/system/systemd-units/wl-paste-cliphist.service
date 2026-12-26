@@ -1,0 +1,13 @@
+[Unit]
+Description=wl-paste watchers for cliphist (text + image)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/bash -c '/usr/bin/wl-paste --type text --watch cliphist store & /usr/bin/wl-paste --type image --watch cliphist store & wait'
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=hyprland-session.target
+WantedBy=sway-session.target

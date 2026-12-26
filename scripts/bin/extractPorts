@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Extract the target IP address and open ports from an nmap output file,
+# print them and copy the port list to the clipboard (migrated from
+# zsh/.zshrc).
+set -euo pipefail
+
+if [[ $# -ne 1 || ! -f $1 ]]; then
+  echo "Usage: extractPorts <nmap_output_file>" >&2
+  exit 1
+fi
+
+ports="$(grep -oP '\d{1,5}/tcp\s+open' "$1" | awk -F/ '{print $1}' | xargs | tr ' ' ',')"
+ip_address="$(grep -oP '\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}' "$1" | sort -u | head -n 1)"
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+
+echo -e "\n[*] Extracting information...\n" > "$tmp"
+echo -e "\t[*] IP Address: $ip_address"  >> "$tmp"
+echo -e "\t[*] Open ports: $ports\n"  >> "$tmp"
+if command -v wl-copy >/dev/null && echo "$ports" | tr -d '\n' | wl-copy 2>/dev/null; then
+  echo -e "[*] Ports copied to clipboard\n"  >> "$tmp"
+else
+  echo -e "[!] wl-copy unavailable, ports not copied\n"  >> "$tmp"
+fi
+cat "$tmp"

@@ -1,0 +1,20 @@
+#!/usr/bin/env zsh
+# Git wrapper for manu-bytes user
+# Executes git commands as the manu-bytes user with safe.directory override.
+# Preserves current git user.name and user.email from the calling context.
+#
+# Usage: mgit [git args...]
+#
+# safe.directory is a wildcard on purpose: the wrapper exists to run git as
+# another user on repositories owned by someone else, and callers may select a
+# different repository with -C/--git-dir/--work-tree. The override is passed to
+# this single invocation via -c; it is never written to anyone's git config.
+
+CURRENT_NAME=$(git config user.name)
+CURRENT_EMAIL=$(git config user.email)
+
+sudo -u manu-bytes git \
+  -c "user.name=$CURRENT_NAME" \
+  -c "user.email=$CURRENT_EMAIL" \
+  -c "safe.directory=*" \
+  "$@"

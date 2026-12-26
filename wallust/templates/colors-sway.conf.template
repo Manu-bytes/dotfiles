@@ -1,0 +1,13 @@
+# wallust → sway client colours (generated; do not edit manually).
+# Consumed by sway/config via `include wallust/*.conf` and overriding the
+# static fallback in sway/conf.d/30-appearance.conf after every wallust run.
+# {{colorN}} already carry the leading '#'; the two-hex suffix is the alpha
+# mirroring hypr's rgba(...ee)/(...aa) border palette.
+# Fields: border background text indicator child_border.
+
+client.focused          {{color2}}ee {{color2}}ee {{foreground}}ff {{color1}}ee {{color2}}ee
+client.focused_inactive {{color4}}aa {{color0}}aa {{foreground}}ff {{color4}}aa {{color4}}aa
+client.unfocused        {{color0}}aa {{color8}}aa {{foreground}}ff {{color0}}aa {{color0}}aa
+client.urgent           {{color1}}ee {{color1}}ee {{foreground}}ff {{color1}}ee {{color1}}ee
+client.placeholder      {{background}} {{background}} {{foreground}} {{background}} {{background}}
+client.background       {{background}}

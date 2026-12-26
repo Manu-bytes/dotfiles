@@ -1,0 +1,216 @@
+/* Waybar Modules - Custom Modules */
+/* Basically created to reduce the lines in Waybar Modules bank */
+/* NOTE: This is only for Custom Modules */
+/* Custom Modules like weather browser, tty, file manager at the beginning */
+
+{
+  "custom/weather": {
+    "format": "{text}",
+    "format-alt": "{alt}: {text}",
+    "return-type": "json",
+    "exec": "$DOTFILES_USERSCRIPTS/Weather/Weather.py",
+    "tooltip": true
+  },
+
+  "custom/file_manager": {
+    "format": " ",
+    "on-click": "xdg-open . &",
+    "tooltip": true,
+    "tooltip-format": "File Manager"
+  },
+
+  "custom/tty": {
+    "format": " ",
+    "on-click": "kitty &",
+    "tooltip": true,
+    "tooltip-format": "Launch Terminal"
+  },
+
+  "custom/browser": {
+    "format": " ",
+    "on-click": "xdg-open http:// &",
+    "tooltip": true,
+    "tooltip-format": "Launch Browser"
+  },
+
+  "custom/settings": {
+    "format": " ",
+    "on-click": "$DOTFILES_SCRIPTS/QuickEdit.sh",
+    "tooltip": true,
+    "tooltip-format": "Launch Quick Edit"
+  },
+
+  "custom/cycle_wall": {
+    "format": " ",
+    "on-click": "$DOTFILES_SCRIPTS/WallpaperSelect.sh",
+    "on-click-right": "$DOTFILES_SCRIPTS/WallpaperRandom.sh",
+    "on-click-middle": "$DOTFILES_USERSCRIPTS/WaybarStyles.sh",
+    "tooltip": true,
+    "tooltip-format": "Left Click: Wallpaper Menu\nMiddle Click: Random wallpaper\nRight Click: Waybar Styles Menu"
+  },
+
+  "custom/hint": {
+    "format": "󰺁 HINT!",
+    "on-click": "$DOTFILES_SCRIPTS/KeyBindsFzf.sh",
+    "on-click-right": "$DOTFILES_SCRIPTS/KeyBinds.sh",
+    "tooltip": true,
+    "tooltip-format": "Click: Keybinds"
+  },
+
+  "custom/light_dark": {
+    "format": "󰔎",
+    /*
+      "on-click": "$DOTFILES_USERSCRIPTS/DarkLight.sh",
+      "on-click-right": "$DOTFILES_USERSCRIPTS/WaybarStyles.sh",
+      "on-click-middle": "$DOTFILES_SCRIPTS/WallpaperSelect.sh",
+    */
+    "tooltip": true,
+    "tooltip-format": "Left Click: Switch Dark-Light Themes\nMiddle Click: Wallpaper Menu\nRight Click: Waybar Styles Menu"
+  },
+
+  "custom/lock": {
+    "format": "󰌾",
+    "on-click": "$DOTFILES_SCRIPTS/LockScreen.sh",
+    "tooltip": true,
+    "tooltip-format": "󰷛 Screen Lock"
+  },
+
+  "custom/getip": {
+    "exec": "$HOME/.local/lib/NetworkInfo",
+    "return-type": "json",
+    "format": "{text}",
+    "tooltip": true,
+    "on-click": "$HOME/.local/lib/NetworkInfo cycle",
+    "on-click-right": "nm-connection-editor"
+  },
+
+  "custom/logo": {
+    "format": "<span font='18'> 󰣇 </span>"
+    /*
+      "on-click": "pkill rofi || rofi -show drun -modi run,drun,filebrowser,window",
+      "on-click-middle": "$DOTFILES_SCRIPTS/WallpaperSelect.sh",
+      "on-click-right": "$DOTFILES_USERSCRIPTS/WaybarLayout.sh",
+      "tooltip": true,
+      "tooltip-format": "Left Click: Rofi Menu\nMiddle Click: Wallpaper Menu\nRight Click: Waybar Layout Menu"
+    */
+  },
+
+  "custom/menu": {
+    "format": "",
+    "on-click": "pkill rofi || rofi -show drun -modi run,drun,filebrowser,window",
+    "on-click-middle": "$DOTFILES_SCRIPTS/WallpaperSelect.sh",
+    "on-click-right": "$DOTFILES_USERSCRIPTS/WaybarLayout.sh",
+    "tooltip": true,
+    "tooltip-format": "Left Click: Rofi Menu\nMiddle Click: Wallpaper Menu\nRight Click: Waybar Layout Menu"
+  },
+
+  /* This is a custom cava visualizer */
+  "custom/cava_mviz": {
+    "exec": "$DOTFILES_USERSCRIPTS/WaybarCava.sh",
+    "format": "{text}",
+    "tooltip": false
+  },
+
+  "custom/physical_volume": {
+    "exec": "$DOTFILES_SCRIPTS/Volume.sh --follow",
+    "return-type": "json",
+    "format": "{alt}{text}",
+    "format-alt": "{alt}: {percentage}%",
+    "tooltip": true,
+    "scroll-step": 5.0,
+    "on-click": "$DOTFILES_SCRIPTS/Volume.sh --toggle",
+    "on-click-right": "pavucontrol -t 3",
+    "on-scroll-up": "$DOTFILES_SCRIPTS/Volume.sh --inc",
+    "on-scroll-down": "$DOTFILES_SCRIPTS/Volume.sh --dec",
+    "smooth-scrolling-threshold": 1
+  },
+
+  "custom/playerctl": {
+    "format": "<span>{text}</span>",
+    "return-type": "json",
+    "max-length": 25,
+    "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}}  {{markup_escape(title)}}\", \"tooltip\": \"{{playerName}} : {{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
+    "on-click-middle": "playerctl play-pause",
+    "on-click": "playerctl previous",
+    "on-click-right": "playerctl next",
+    "scroll-step": 5.0,
+    "on-scroll-up": "$DOTFILES_SCRIPTS/Volume.sh --inc",
+    "on-scroll-down": "$DOTFILES_SCRIPTS/Volume.sh --dec",
+    "smooth-scrolling-threshold": 1
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "$DOTFILES_USERSCRIPTS/PowerMenu.sh",
+    "on-click-right": "$DOTFILES_SCRIPTS/ChangeBlur.sh",
+    "tooltip": true,
+    "tooltip-format": "Left Click: Logout Menu\nRight Click: Change Blur"
+  },
+
+  "custom/swaync": {
+    "tooltip": true,
+    "tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
+    "format": "{text} {icon} ",
+    "format-icons": {
+      "notification": "<span foreground='red'><sup></sup></span>",
+      "none": "",
+      "dnd-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-none": "",
+      "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "sleep 0.1 && swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  /* NOTE: This is only for Arch and Arch Based Distros. Depends on: pacman-contrib */
+  "custom/updater": {
+    "format": " {text}",
+    "exec": "checkupdates | wc -l",
+    "exec-if": "[[ $(checkupdates | wc -l) ]]",
+    "interval": 15,
+    "on-click": "if command -v paru &> /dev/null; then kitty -T update paru -Syu; else kitty -T update yay -Syu; fi && fyi -u normal 'System Updated' 'The system has been updated'",
+    "tooltip": true,
+    "tooltip-format": "Left Click: Update System\nArch Linux Only"
+  },
+
+  "custom/amdgpu": {
+    "exec": "~/.local/lib/amdgpu-metrics",
+    "return-type": "json",
+    "format": "{text}",
+    "tooltip": true,
+    "on-click-right": "amdgpu_top --gui"
+  },
+
+  /* Separators */
+  "custom/separator#dot": {
+    "format": "",
+    "interval": "once"
+  },
+  "custom/separator#dot-line": {
+    "format": "",
+    "interval": "once"
+  },
+  "custom/separator#line": {
+    "format": "|",
+    "interval": "once"
+  },
+  "custom/separator#blank": {
+    "format": "",
+    "interval": "once"
+  },
+  "custom/separator#blank_2": {
+    "format": "  ",
+    "interval": "once"
+  },
+  "custom/separator#blank_3": {
+    "format": "   ",
+    "interval": "once"
+  }
+}

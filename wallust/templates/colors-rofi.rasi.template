@@ -1,0 +1,50 @@
+ /* wallust template - colors-rofi (generated; do not edit manually) */
+ /* Palette indices are aligned with the Hyprland border gradient:
+    active border = color1 + color2  →  rofi accent = color1, urgent = color2 */
+
+* {
+  /* base */
+  background-color: transparent;
+  background:       {{background}};
+  foreground:       {{foreground}};
+  border-color:     {{color1}};
+
+  /* Translucent window surfaces: #RRGGBBAA (alpha = last two hex digits).
+     Widget backgrounds stay transparent so their alphas do not stack; only
+     the window is painted. To tune a menu, reference a different @surface-NN
+     in its own *.rasi, or add a new line here. */
+  surface-60:       {{background}}99;
+  surface-68:       {{background}}ad;
+  surface-75:       {{background}}bf;
+  surface-80:       {{background}}cc;
+  surface-85:       {{background}}d9;
+  surface-90:       {{background}}e6;
+
+  /* normal */
+  normal-background: {{background}};
+  normal-foreground: {{foreground}};
+
+  /* active */
+  active-background: {{color1}};
+  active-foreground: {{foreground}};
+
+  /* urgent */
+  urgent-background: {{color2}};
+  urgent-foreground: {{foreground}};
+
+  /* selected */
+  selected-normal-background: {{color1}};
+  selected-normal-foreground: {{foreground}};
+  selected-active-background: {{color1}};
+  selected-active-foreground: {{foreground}};
+  selected-urgent-background: {{color2}};
+  selected-urgent-foreground: {{foreground}};
+
+  /* alternate */
+  alternate-normal-background: {{background}};
+  alternate-normal-foreground: {{foreground}};
+  alternate-active-background: {{color2}};
+  alternate-active-foreground: {{foreground}};
+  alternate-urgent-background: {{color2}};
+  alternate-urgent-foreground: {{foreground}};
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Hyprland user session target
+Documentation=https://wiki.hypr.land/Configuring/Extra/Systemd-integration
+Requires=graphical-session.target
+After=graphical-session.target
+AllowIsolate=yes
+
+[Install]
+WantedBy=default.target

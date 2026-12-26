@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# wl-focused-output — print the name of the focused output.
+# Compositor-agnostic helper for the wallpaper/Wallust scripts: sway first
+# when SWAYSOCK is set, Hyprland otherwise (legacy inline query). Deployed to
+# ~/.local/lib/ (off PATH) alongside the other program-invoked helpers.
+#
+# Exit status: 0 with the name on stdout, 1 when no focused output was found.
+
+set -uo pipefail
+
+name=""
+
+if [[ -n "${SWAYSOCK:-}" ]]; then
+  name="$(swaymsg -t get_outputs 2>/dev/null |
+    jq -r '[.[] | select(.focused == true)][0].name // empty' 2>/dev/null || true)"
+fi
+
+if [[ -z "$name" ]]; then
+  name="$(hyprctl monitors 2>/dev/null |
+    awk '/^Monitor/{name=$2} /focused: yes/{print name}' || true)"
+fi
+
+[[ -n "$name" ]] || exit 1
+printf '%s\n' "$name"

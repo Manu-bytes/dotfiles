@@ -1,0 +1,26 @@
+/* Main Config - Calculator (rofi-calc plugin) */
+
+@import "~/.config/rofi/master-config.rasi"
+
+/* ---- Window ---- */
+window {
+    width: 40%;
+}
+
+/* ---- Entry (expression input) ---- */
+entry {
+    width: 70%;
+    placeholder: " 🧮 Calculate      ·      Ctrl+Return copies";
+}
+
+/* ---- Listview (history) ---- */
+listview {
+    columns: 1;
+    lines: 8;
+}
+
+/* ---- Message (live result, rendered by rofi-calc) ---- */
+textbox {
+    background-color: @selected;
+    text-color:       @background;
+}

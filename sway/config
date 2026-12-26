@@ -1,0 +1,29 @@
+# sway — main configuration (migratable subset of the Hyprland setup).
+# Source of truth: sway/ in the dotfiles repository; deployed by
+# scripts/install-symlinks.sh when the compositor choice is sway or both.
+#
+# Layout mirrors hypr/:
+#   conf.d/00-variables.conf   shared variables (apps, script roots)
+#   conf.d/10-output.conf      monitor layout
+#   conf.d/20-input.conf       keyboard, touchpad, gestures
+#   conf.d/30-appearance.conf  gaps, borders, client colours, layout
+#   conf.d/40-keybinds.conf    key bindings
+#   conf.d/50-rules.conf       window rules (assign / for_window)
+#   conf.d/60-autostart.conf   session startup, systemd session target
+#   swayidle.conf              idle behaviour (read via -C by swayidle.service)
+#   wallust/*.conf             generated colours (glob include, optional)
+#
+# Not migratable to sway — see the migration matrix in README.md: opacity
+# active/inactive split, blur, animations, hyprlock, groups/pseudo/allfloat,
+# cursor zoom, Lua keybind helpers and the hyprctl-based scripts.
+
+# swaybg is replaced by the awww daemon (wallpaper via systemd unit).
+swaybg_command -
+
+# Ordered modules; a glob that matches nothing is not an error, so a partial
+# deployment still parses.
+include conf.d/*.conf
+
+# wallust colours LAST: the generated client.* colours override the static
+# fallback in 30-appearance.conf after the first wallpaper run.
+include wallust/*.conf

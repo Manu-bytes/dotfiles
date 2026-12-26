@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# sway-session — session launcher: exports the portable environment subset of
+# hypr/UserConfig/environment.lua, then starts sway. Deployed to
+# ~/.local/bin/sway-session when the compositor choice is sway or both; start
+# it from a TTY ("sway-session") or a display manager session entry.
+#
+# Dropped from the Hyprland list (Hyprland-only): HYPRCURSOR_THEME/SIZE
+# (hyprcursor), QT_QUICK_CONTROLS_STYLE (org.hyprland.style) and
+# AQ_DRM_DEVICES (aquamarine; commented out upstream anyway).
+set -euo pipefail
+
+# environment.lua — DEFAULT EDITOR
+# Script roots for this session (Option B): every child of the sway session
+# resolves the sway pair; the user manager receives the same values from
+# 60-autostart.conf before sway-session.target starts (waybar/swaync read
+# DOTFILES_SCRIPTS/DOTFILES_USERSCRIPTS from there).
+export DOTFILES_SCRIPTS="${HOME}/.config/sway/scripts"
+export DOTFILES_USERSCRIPTS="${HOME}/.config/sway/UserScripts"
+
+export EDITOR="nvim"
+
+# environment.lua — WAYLAND
+export CLUTTER_BACKEND="wayland"
+export GDK_BACKEND="wayland"
+export XDG_CURRENT_DESKTOP="sway"
+export XDG_SESSION_DESKTOP="sway"
+export XDG_SESSION_TYPE="wayland"
+export XDG_DATA_DIRS="/usr/local/share/:/usr/share/:${HOME}/.local/share/flatpak/exports/share/:/var/lib/flatpak/exports/share"
+
+# environment.lua — QT
+export QT_AUTO_SCREEN_SCALE_FACTOR="1"
+export QT_QPA_PLATFORM="wayland;xcb"
+export QT_QPA_PLATFORMTHEME="qt6ct"
+export QT_SCALE_FACTOR="1"
+export QT_WAYLAND_DISABLE_WINDOWDECORATION="1"
+
+# environment.lua — GTK
+export GDK_SCALE="1"
+
+# environment.lua — CURSOR (XCURSOR_* only)
+export XCURSOR_THEME="Bibata-Modern-Ice"
+export XCURSOR_SIZE="24"
+
+# environment.lua — FIREFOX
+export MOZ_ENABLE_WAYLAND="1"
+
+# environment.lua — ELECTRON
+export ELECTRON_ENABLE_FEATURES="useOzonePlatform"
+export ELECTRON_OZONE_PLATFORM_HINT="wayland"
+
+# environment.lua — GO
+export GODEBUG="gocache=off"
+export GO_TELEMETRY="off"
+
+# environment.lua — VSYNC AMD
+export VK_PRESENT_MODE="mailbox"
+
+exec sway "$@"

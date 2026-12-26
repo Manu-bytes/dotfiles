@@ -1,0 +1,27 @@
+[Unit]
+Description=Virtual 5.1 Sink in PipeWire
+Requires=pipewire.socket
+Wants=pipewire.service pipewire-session-manager.service
+After=pipewire.service pipewire-session-manager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=%h/.local/lib/virtual-5.1-sink
+ExecStartPost=/usr/bin/bash -c '\
+    for i in {1..60}; do \
+        id=$$(wpctl status -n | grep "virtual_sink_51" | grep -oE "[0-9]+" | head -n1); \
+        if [ -n "$$id" ]; then \
+            wpctl set-default "$$id"; \
+            exit 0; \
+        fi; \
+        sleep 0.1; \
+    done; \
+    exit 1'
+Restart=on-failure
+RestartSec=3
+Slice=session.slice
+
+[Install]
+WantedBy=hyprland-session.target
+WantedBy=sway-session.target

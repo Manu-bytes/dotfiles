@@ -1,0 +1,234 @@
+/* .......Colored Crystal....................... */
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+  min-height: 2px;
+  font-size: 96%;
+  /* font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"'; */
+}
+
+window#waybar {
+  background: transparent;
+  border-radius: 2px;
+  color: whitesmoke;
+}
+
+window#waybar.hidden {
+  opacity: 0;
+}
+
+window#waybar.empty {
+  padding: 0px;
+  border: 0px;
+  background-color: transparent;
+}
+
+#workspaces button {
+  color: #00ffff;
+  opacity: 0.89;
+  box-shadow: none;
+  text-shadow: none;
+  padding: 0px 6px;
+  margin: 0px;
+  border-radius: 15px;
+  transition: all 0.3s cubic-bezier(0.55, -0.68, 0.48, 1.682);
+}
+
+#workspaces button.active {
+  color: #f7e011;
+  opacity: 1;
+  min-width: 20px;
+}
+
+#workspaces button.empty {
+  color: #6e6a86;
+}
+
+#workspaces button.urgent {
+  color: #fd3db5;
+}
+
+#workspaces button:hover {
+  color: orchid;
+  opacity: 0.9;
+  border-radius: 50px;
+}
+
+#workspaces button:active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  border-radius: 50px;
+  margin: 13px 13px 5px 13px;
+  padding: 0px 4px;
+  background-color: rgba(32, 32, 32, 0.55);
+  box-shadow: 4px 3px 2px 1px #101010;
+}
+
+/* Common padding for all modules used in [TOP] El3ctr0 */
+#bluetooth,
+#clock,
+#cpu,
+#custom-amdgpu,
+#custom-cava_mviz,
+#custom-getip,
+#custom-hint,
+#custom-keyboard,
+#custom-light_dark,
+#custom-lock,
+#custom-logo,
+#custom-physical_volume,
+#custom-power,
+#custom-swaync,
+#custom-weather,
+#custom-weather.clearNight,
+#custom-weather.cloudyFoggyDay,
+#custom-weather.cloudyFoggyNight,
+#custom-weather.default,
+#custom-weather.rainyDay,
+#custom-weather.rainyNight,
+#custom-weather.severe,
+#custom-weather.showyIcyDay,
+#custom-weather.snowyIcyNight,
+#custom-weather.sunnyDay,
+#idle_inhibitor,
+#memory,
+#network,
+#temperature,
+#language,
+#keyboard-state,
+#keyboard-state label,
+#tray {
+  padding-right: 3px;
+  padding-left: 3px;
+}
+
+@keyframes blink {
+  to {
+    color: #000000;
+  }
+}
+
+#bluetooth {
+  color: #1e90ff;
+}
+
+#bluetooth.connected {
+  color: #4f86f7;
+}
+
+#bluetooth.off {
+  color: #fa8072;
+}
+
+#bluetooth.disabled,
+#bluetooth.no-controller {
+  color: #cdd6f4;
+}
+
+#temperature.critical {
+  background-color: #ff0000;
+  animation: blink 0.5s infinite alternate;
+}
+
+#custom-logo {
+  color: #1793d1;
+}
+
+#custom-lock {
+  padding: 0px 6px;
+  color: orangered;
+}
+
+#custom-power {
+  color: #ff00ff;
+  padding-left: 6px;
+  padding-right: 12px;
+}
+
+#custom-weather {
+  color: #59c2ff;
+}
+
+#custom-getip {
+  padding: 0px 6px;
+}
+
+#custom-getip.disconnected {
+  color: #f54242;
+}
+
+/*-----Indicators----*/
+#idle_inhibitor.activated {
+  color: #39ff14;
+}
+
+#custom-hint {
+  color: #ffcc66;
+}
+
+#custom-light_dark {
+  color: #cdd6f4;
+}
+
+#language {
+  color: #b4befe;
+}
+
+#custom-swaync {
+  color: #ffffff;
+}
+
+#network {
+  color: #ffffff;
+}
+
+#custom-physical_volume {
+  color: #ffffff;
+}
+
+#custom-cava_mviz {
+  padding: 0px 6px;
+  color: #ffffff;
+}
+
+#cpu {
+  color: #ffffff;
+}
+
+#memory {
+  color: #ffffff;
+}
+
+#custom-amdgpu {
+  color: #ffffff;
+}
+
+#clock {
+  color: #ffffff;
+}
+
+#custom-logo,
+#custom-lock,
+#custom-power,
+#custom-weather,
+#custom-getip,
+#idle_inhibitor,
+#custom-hint,
+#custom-light_dark,
+#custom-keyboard,
+#custom-swaync,
+#network,
+#custom-physical_volume,
+#custom-cava_mviz,
+#cpu,
+#memory,
+#custom-amdgpu,
+#clock,
+#tray {
+  transition: all 0.2s ease-in-out;
+}

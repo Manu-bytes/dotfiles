@@ -1,0 +1,20 @@
+# wallust template - colors-cava (generated; do not edit manually)
+# Dynamic palette for the cava audio visualizer. Target of this template:
+#   ~/.config/cava/themes/wallust
+# Selected by cava/cava/config through theme = 'wallust' ([color] section).
+# The gradient runs bottom (cool: blue/teal) to top (warm: yellow/red),
+# alternating base and bright palette stops for depth.
+
+[color]
+foreground = '{{foreground}}'
+
+gradient = 1
+gradient_count = 8
+gradient_color_1 = '{{color4}}'
+gradient_color_2 = '{{color12}}'
+gradient_color_3 = '{{color6}}'
+gradient_color_4 = '{{color14}}'
+gradient_color_5 = '{{color2}}'
+gradient_color_6 = '{{color10}}'
+gradient_color_7 = '{{color3}}'
+gradient_color_8 = '{{color1}}'

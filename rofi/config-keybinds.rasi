@@ -1,0 +1,19 @@
+/* Main Config - For Keybinds generation */
+
+@import "~/.config/rofi/master-config.rasi"  
+
+/* ---- Entry ---- */
+entry {
+  width: 85%;
+  placeholder: " 🔎 Keybinds   Ctrl+1 All · Ctrl+2 By key · Ctrl+3 By modifier · Ctrl+4 Description";
+}
+
+/* ---- Listview ---- */
+listview {
+  columns: 1;
+  lines: 15;
+}
+
+window {
+    width: 95%;
+}

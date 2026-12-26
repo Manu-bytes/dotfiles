@@ -1,0 +1,5 @@
+# wallust template - colors-fzf (generated; do not edit manually)
+# Sourced by scripts/core_hypr/KeyBindsFzf.sh to theme the fzf keybind popup.
+# Exposes FZF_KEYBINDS_COLORS so the user's own FZF_DEFAULT_OPTS is left intact.
+
+FZF_KEYBINDS_COLORS="bg:{{background}},fg:{{foreground}},bg+:{{color1}},fg+:{{foreground}},hl:{{color1}},hl+:{{color2}},info:{{foreground}},prompt:{{color5}},pointer:{{color2}},marker:{{color2}},spinner:{{color2}},header:{{color2}},border:{{color1}},label:{{color4}},query:{{foreground}}"

@@ -1,0 +1,40 @@
+context.modules = [
+  { name = libpipewire-module-filter-chain
+    args = {
+      node.description = "Virtual 5.1 Sink"
+      media.name       = "Virtual 5.1 Sink"
+      filter.graph = {
+        nodes = [
+          {
+            type  = builtin
+            name  = mixer
+            label = mixer
+            control = { "Gain 1" = 1.0 "Gain 2" = 1.0 "Gain 3" = 1.0 "Gain 4" = 1.0 "Gain 5" = 1.0 "Gain 6" = 1.0 }
+          }
+        ]
+        links = [
+          { output = "mixer:Out 1" input = "mixer:In 1" }
+          { output = "mixer:Out 2" input = "mixer:In 2" }
+          { output = "mixer:Out 3" input = "mixer:In 3" }
+          { output = "mixer:Out 4" input = "mixer:In 4" }
+          { output = "mixer:Out 5" input = "mixer:In 5" }
+          { output = "mixer:Out 6" input = "mixer:In 6" }
+        ]
+        inputs  = [ "mixer:In 1" "mixer:In 2" "mixer:In 3" "mixer:In 4" "mixer:In 5" "mixer:In 6" ]
+        outputs = [ "mixer:Out 1" "mixer:Out 2" "mixer:Out 3" "mixer:Out 4" "mixer:Out 5" "mixer:Out 6" ]
+      }
+      capture.props = {
+        node.name      = "effect_input.virtual_5.1_sink"
+        media.class    = Audio/Sink
+        audio.channels = 6
+        audio.position = [ FL FR FC LFE RL RR ]
+      }
+      playback.props = {
+        node.name      = "effect_output.virtual_5.1_sink"
+        node.passive   = true
+        audio.channels = 6
+        audio.position = [ FL FR FC LFE RL RR ]
+      }
+    }
+  }
+]

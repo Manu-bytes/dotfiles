@@ -1,0 +1,91 @@
+#!/usr/bin/env zsh
+
+# Concatenate summary and body for evaluation
+MESSAGE_BODY="${SWAYNC_SUMMARY} ${SWAYNC_BODY}"
+URGENCY="${SWAYNC_URGENCY}"
+TEXT=$(echo "$MESSAGE_BODY" | tr '[:upper:]' '[:lower:]')
+
+# Keyword-to-sound mapping definition
+# ===============================================
+# KEYWORD MAP → SOUND
+# Format: "word1|word2|wordN" = "sound-id"
+# Order matters — the first match wins
+# ===============================================
+typeset -A SOUND_MAP
+SOUND_MAP=(
+  "system error|error sistema|fallo sistema|system fault"
+    "universfield-system-error-notice"
+
+  "[blocked] sdd-verify"
+    "hey-listen"
+
+  "error|errors|bloqueado|block|fail|fallo|falló|fallar|failed|failure|crítico|corrupt|corrupto"
+    "universfield-error-012"
+
+  "project complete"
+    "chest-opening-zelda"
+
+  "complete|completed|done|finish|finished|finalizado|completado|listo|terminado|milestone reached"
+    "item-get-zelda"
+
+  "success|successfully|exitoso|éxito"
+    "smallitem-zelda-twilight-princess"
+
+  "warn|warning|advertencia|atención|atencion|attention|caution|precaución|precaucion|alert|alerta"
+    "universfield-wrong-answer"
+
+  "notify|notification|notificación|notificacion|mensaje|message|aviso|notice|sms"
+    "universfield-new-notification-056"
+
+  "download|descarga|descargado|downloaded|descargando"
+    "item-get-zelda"
+
+  "update|updated|actualización|actualizacion|actualizado|upgrade"
+    "universfield-new-notification-056"
+
+  "battery|batería|bateria|low battery|batería baja"
+    "universfield-wrong-answer"
+)
+
+# Evaluation sequence for priority control
+ORDERED_KEYS=(
+  "system error|error sistema|fallo sistema|system fault"
+  "[blocked] sdd-verify"
+  "error|errors|bloqueado|block|fail|fallo|falló|fallar|failed|failure|crítico|corrupt|corrupto"
+  "project complete"
+  "complete|completed|done|finish|finished|finalizado|completado|listo|terminado|milestone reached"
+  "success|successfully|exitoso|éxito"
+  "warn|warning|advertencia|atención|atencion|attention|caution|precaución|precaucion|alert|alerta"
+  "notify|notification|notificación|notificacion|mensaje|message|aviso|notice|sms"
+  "download|descarga|descargado|downloaded|descargando"
+  "update|updated|actualización|actualizacion|actualizado|upgrade"
+  "battery|batería|bateria|low battery|batería baja"
+)
+
+# Search engine execution
+matched=false
+for key in "${ORDERED_KEYS[@]}"; do
+  variants=(${(s:|:)key})
+  for word in "${variants[@]}"; do
+    word="${word## }"
+    word="${word%% }"
+    if [[ "$TEXT" == *"$word"* ]]; then
+      # Redirect all streams and detach process
+      (canberra-gtk-play --id="${SOUND_MAP[$key]}" >/dev/null 2>&1 &)
+      matched=true
+      break 2
+    fi
+  done
+done
+
+# Fallback execution logic
+if [[ "$matched" == false ]]; then
+  if [[ "$URGENCY" == "Critical" ]]; then
+    (canberra-gtk-play --id="warning-alert-this-is-not-a-test" >/dev/null 2>&1 &)
+  else
+    (canberra-gtk-play --id="dialog-warning" >/dev/null 2>&1 &)
+  fi
+fi
+
+# End script and return control to parent process
+exit 0
