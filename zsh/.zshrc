@@ -63,6 +63,9 @@ export EDITOR=nvim
 # Virtual Environments
 export VIRTUALENVS="$HOME/.local/share/.virtualenvs/"
 
+# Gentle-AI (only the exact value "1" skips the package-local install)
+export GENTLE_PI_SKIP_GENTLE_AI_INSTALL=0
+
 # Compositor script roots, exported for interactive shells so Waybar/SwayNC
 # started by hand from a shell resolve them. The compositors publish the same
 # values to the systemd user manager themselves (startup.lua, 60-autostart.conf).
