@@ -4,11 +4,17 @@
 
 set -euo pipefail
 
-if pgrep -f "kitty.*class screensaver" >/dev/null; then
-  exit 0
-fi
+# Dedupe with an flock held for the lifetime of the kitty process (fd 9
+# survives the exec). This replaces a `pgrep -f "kitty.*class screensaver"`
+# guard, which matched any unrelated command line containing that text and
+# missed windows opened by an existing kitty instance via --single-instance.
+RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp}"
+LOCK_FILE="${RUNTIME_DIR}/screensaver-cmatrix-${UID}.lock"
+exec 9>"${LOCK_FILE}"
+flock -n 9 || exit 0
 
-exec kitty --single-instance --class screensaver bash -c '
+# Dedicated kitty instance group: never attach to the user's own instance.
+exec kitty --single-instance --instance-group screensaver --class screensaver bash -c '
   # Set threshold in seconds to trigger session lock.
   # Evaluated from the moment the screensaver starts.
   LOCK_AFTER_SEC=600
